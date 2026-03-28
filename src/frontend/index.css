@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Pre-bundled fonts ── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ── µLearn FISAT Nexus – deep-space dark theme ── */
+    --background: 0.08 0 0;
+    --foreground: 0.97 0 0;
+
+    --card: 0.11 0 0;
+    --card-foreground: 0.97 0 0;
+
+    --popover: 0.11 0 0;
+    --popover-foreground: 0.97 0 0;
+
+    /* µGreen #00FF87 ≈ oklch(0.91 0.22 155) */
+    --primary: 0.91 0.22 155;
+    --primary-foreground: 0.08 0 0;
+
+    /* Electric Blue #00D1FF ≈ oklch(0.82 0.18 200) */
+    --secondary: 0.82 0.18 200;
+    --secondary-foreground: 0.08 0 0;
+
+    --muted: 0.15 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.15 0.04 155;
+    --accent-foreground: 0.91 0.22 155;
+
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 0.97 0 0;
+
+    --border: 0.22 0.02 155;
+    --input: 0.18 0.02 155;
+    --ring: 0.91 0.22 155;
+
+    --chart-1: 0.91 0.22 155;
+    --chart-2: 0.82 0.18 200;
+    --chart-3: 0.65 0.15 270;
+    --chart-4: 0.75 0.18 80;
+    --chart-5: 0.65 0.22 27;
+
+    --sidebar: 0.10 0 0;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.91 0.22 155;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.15 0.04 155;
+    --sidebar-accent-foreground: 0.91 0.22 155;
+    --sidebar-border: 0.22 0.02 155;
+    --sidebar-ring: 0.91 0.22 155;
+
+    /* Convenience tokens */
+    --mu-green: oklch(0.91 0.22 155);
+    --electric-blue: oklch(0.82 0.18 200);
+    --deep-space: #050505;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    background: #050505;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .mono {
+    font-family: "Geist Mono", monospace;
+  }
+}
+
+/* ── Keyframes ── */
+@layer utilities {
+
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-hint {
+    0%, 100% { transform: scaleY(1); opacity: 0.4; }
+    50%       { transform: scaleY(1.4); opacity: 1; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+  }
+
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.8); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow:
+        0 0 24px oklch(0.91 0.22 155 / 0.5),
+        0 0 80px oklch(0.91 0.22 155 / 0.22),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    50% {
+      box-shadow:
+        0 0 48px oklch(0.91 0.22 155 / 0.75),
+        0 0 140px oklch(0.91 0.22 155 / 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+  }
+
+  @keyframes scanline {
+    0%   { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  @keyframes text-shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+
+  /* ── Magnetic: all [data-magnetic] elements snap back smoothly ── */
+  [data-magnetic] {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  /* ── Domain icon animation keyframes ── */
+  @keyframes icon-rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes icon-pulse-scale {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+  }
+
+  @keyframes icon-link-slide {
+    0%, 100% { transform: translateX(0); }
+    50%       { transform: translateX(4px); }
+  }
+
+  @keyframes icon-pen-draw {
+    0%, 100% { transform: rotate(0deg); }
+    50%       { transform: rotate(-15deg); }
+  }
+
+  @keyframes icon-shield-glow {
+    0%, 100% { filter: drop-shadow(0 0 0px #00FF87); }
+    50%       { filter: drop-shadow(0 0 8px #00FF87) drop-shadow(0 0 16px rgba(0,255,135,0.5)); }
+  }
+
+  @keyframes icon-wifi-ripple {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  /* Base domain icon wrapper */
+  .domain-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+  }
+
+  .domain-icon svg {
+    transition: filter 0.2s ease, color 0.2s ease;
+  }
+
+  /* Per-domain animation classes (added on hover via React className) */
+  .domain-icon-rotate   svg { animation: icon-rotate       0.6s ease-in-out; }
+  .domain-icon-pulse    svg { animation: icon-pulse-scale   0.4s ease-in-out; }
+  .domain-icon-shield   svg { animation: icon-shield-glow   0.5s ease-in-out; }
+  .domain-icon-wifi     svg { animation: icon-wifi-ripple   0.5s ease-in-out; }
+  .domain-icon-link     svg { animation: icon-link-slide    0.4s ease-in-out; }
+  .domain-icon-pen      svg { animation: icon-pen-draw      0.4s ease-in-out; }
+
+  /* ── Glassmorphic Bloom card ── */
+  /*
+   * The ::before pseudo creates the conic-gradient travelling border.
+   * The wrapper must NOT have overflow:hidden — inner content uses a
+   * separate child div with overflow:hidden. This allows ::before to
+   * extend -1px outside the card boundary.
+   */
+  .glass-bloom {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .glass-bloom::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from calc(var(--glow-angle, 0deg)),
+      transparent 15%,
+      #00FF87   38%,
+      #00D1FF   50%,
+      #00FF87   62%,
+      transparent 85%
+    );
+    /* Mask trick: show only the 1px border band */
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .glass-bloom:hover::before {
+    opacity: 1;
+  }
+
+  /* ── Utility classes ── */
+  .animate-marquee     { animation: marquee     25s linear infinite; }
+  .animate-pulse-ring  { animation: pulse-ring   2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+  .animate-cursor-blink { animation: cursor-blink 1s step-end infinite; }
+  .animate-glow-pulse  { animation: glow-pulse   2s ease-in-out infinite; }
+
+  .text-mu-green      { color: var(--mu-green); }
+  .text-electric-blue { color: var(--electric-blue); }
+  .bg-deep-space      { background: #050505; }
+  .border-mu-green    { border-color: var(--mu-green); }
+  .border-electric-blue { border-color: var(--electric-blue); }
+
+  .glow-green {
+    box-shadow:
+      0 0 20px oklch(0.91 0.22 155 / 0.4),
+      0 0 60px oklch(0.91 0.22 155 / 0.2);
+  }
+  .glow-blue {
+    box-shadow:
+      0 0 20px oklch(0.82 0.18 200 / 0.4),
+      0 0 60px oklch(0.82 0.18 200 / 0.2);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 255, 135, 0.15);
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: rgba(0, 255, 135, 0.05);
+    animation: scanline 4s linear infinite;
+    pointer-events: none;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: #050505; }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.91 0.22 155 / 0.4);
+    border-radius: 2px;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    background: oklch(0.91 0.22 155 / 0.3);
+    color: #fff;
+  }
+
+  /* ── Reduced motion: disable all animations for accessibility ── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ── Hide custom cursor + trail on touch/hover:none devices ── */
+  @media (hover: none) {
+    body {
+      cursor: auto !important;
+    }
+  }
+}
